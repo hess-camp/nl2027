@@ -1097,11 +1097,11 @@
                         <span class="text-sm font-bold tracking-widest text-dutchOrange uppercase">DUTCH EQUESTRIAN MINI-GAME</span>
                         <h2 class="text-2xl sm:text-3xl font-black text-delftBlue mt-0.5">🐎 騎馬快跑：跨越柵欄大挑戰</h2>
                         <p class="text-lg font-black text-dutchOrange mt-1">快來挑戰你騎馬的天賦！</p>
-                        <p class="text-base text-delftBlue/85 mt-1">填寫「何嘉仁分校＋英文名字」挑戰跨欄跳躍，每一局的分數都會累積起來！</p>
+                        <p class="text-base text-delftBlue/85 mt-1">填寫「何嘉仁分校＋英文名字」挑戰跨欄跳躍，以當局最高分排名！</p>
                     </div>
                     </div>
                     <div class="rounded-2xl bg-dutchGold/20 border-2 border-dutchOrange px-4 py-2.5 text-base font-bold text-delftBlue max-w-md">
-                        🎁 冠軍神秘小禮物：累積總分第 1 名可獲得神秘小禮物（<span class="text-dutchOrange">限報名 2027 荷蘭夏令營學員享有</span>）。
+                        🎁 冠軍神秘小禮物：當局最高分第 1 名可獲得神秘小禮物（<span class="text-dutchOrange">限報名 2027 荷蘭夏令營學員享有</span>）。
                     </div>
                 </div>
 
@@ -1154,13 +1154,14 @@
                     </div>
 
                     <!-- 我的成績：只顯示玩家自己的分數 -->
-                    <div class="lg:col-span-4 rounded-2xl bg-polderCream border-2 border-delftBlue p-4 sm:p-5 space-y-3">
+                    <div class="lg:col-span-4 space-y-4">
+                    <div class="rounded-2xl bg-polderCream border-2 border-delftBlue p-4 sm:p-5 space-y-3">
                         <h3 class="text-xl font-black text-delftBlue">🏅 我的成績</h3>
-                        <div id="my-stats-name" class="text-base font-bold text-delftBlue/80">填好分校與英文名字就能開始累積</div>
+                        <div id="my-stats-name" class="text-base font-bold text-delftBlue/80">填好分校與英文名字就能開始挑戰</div>
                         <div class="grid grid-cols-3 gap-2 text-center">
                             <div class="rounded-xl bg-white border border-delftBlue/20 p-2.5">
                                 <div id="my-total" class="text-2xl font-black text-dutchOrange">0</div>
-                                <div class="text-sm font-bold text-delftBlue/70">累積總分</div>
+                                <div class="text-sm font-bold text-delftBlue/70">最高分</div>
                             </div>
                             <div class="rounded-xl bg-white border border-delftBlue/20 p-2.5">
                                 <div id="my-best" class="text-2xl font-black text-delftBlue">Lv.1</div>
@@ -1171,12 +1172,36 @@
                                 <div class="text-sm font-bold text-delftBlue/70">挑戰局數</div>
                             </div>
                         </div>
-                        <p class="text-base text-delftBlue/85 leading-relaxed">每過 3 座柵欄就會晉升下一關，速度變快、每座柵欄的分數也變多。多玩幾局，衝刺更高的累積總分！</p>
+                        <p class="text-base text-delftBlue/85 leading-relaxed">每過 3 座柵欄就會晉升下一關，速度變快、每座柵欄的分數也變多。多玩幾局，衝刺更高的當局最高分！</p>
+                    </div>
+                    <div class="rounded-2xl bg-polderCream border-2 border-delftBlue p-4 sm:p-5 space-y-3">
+                        <h3 class="text-xl font-black text-delftBlue">🏅 騎手排行榜</h3>
+                        <p class="text-base text-delftBlue/80 leading-relaxed">依當局最高分排名，只顯示騎手編號與最高分。</p>
+                        <div id="rider-leaderboard" class="overflow-x-auto">
+                            <p id="rider-leaderboard-status" class="text-base text-delftBlue/70">排行榜載入中…</p>
+                            <table id="rider-leaderboard-table" class="hidden w-full text-left text-base font-bold text-delftBlue">
+                                <thead>
+                                    <tr class="border-b-2 border-delftBlue/20">
+                                        <th class="py-2 pr-2">名次</th>
+                                        <th class="py-2 pr-2">騎手</th>
+                                        <th class="py-2 text-right">最高分</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rider-leaderboard-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
                     </div>
                 </div>
             </div>
             <div class="flex justify-end"><button type="button" data-next-panel="excursions" class="next-btn px-5 py-3 rounded-2xl bg-white border-2 border-delftBlue text-delftBlue text-base font-bold shadow-[3px_3px_0px_#FF6B00] cursor-pointer">繼續探索：遊學景點翻翻卡 →</button></div>
         </section>
+        <div id="rider-assign-modal" class="hidden fixed inset-0 z-[80] flex items-center justify-center bg-delftBlue/60 p-4" role="dialog" aria-modal="true" aria-labelledby="rider-assign-message">
+            <div class="bg-white rounded-3xl border-2 border-delftBlue shadow-[6px_6px_0px_#FF6B00] p-6 sm:p-8 max-w-md w-full text-center">
+                <p id="rider-assign-message" class="text-2xl sm:text-3xl font-black text-delftBlue leading-relaxed"></p>
+                <button id="rider-assign-btn" type="button" class="mt-6 px-8 py-3 rounded-xl bg-dutchOrange hover:bg-orange-600 text-white font-black text-base shadow-[3px_3px_0px_#1B4965] cursor-pointer">開始奔跑</button>
+            </div>
+        </div>
 
         <!-- 單元 4：10 大景點翻翻卡（插圖取自行前手冊） -->
         <section id="panel-excursions" data-content-panel class="hidden space-y-5">
@@ -1563,7 +1588,7 @@
               desc: "恩克赫伊森是一座古老的海港城鎮，荷蘭黃金時代的繁榮在此留下深刻印記。學員可探訪老港口、漁船與博物館，了解海上貿易如何形塑昔日的生活樣貌，感受歷史與現代並存的城鎮風情。" },
             { en: "GRONINGER MUSEUM", zh: "格羅寧根博物館", tag: "前衛藝術與建築", img: "illus-03-groninger-museum.jpg",
               desc: "格羅寧根博物館以其大膽前衛的建築設計聞名，外觀由多位不同建築師操刀。館內收藏橫跨荷蘭經典繪畫、應用藝術與當代藝術，啟發學員對色彩與空間的想像。" },
-            { en: "FORUM GRONINGEN", zh: "格羅寧根論壇", tag: "城市文化客廳", img: "illus-04-forum-groningen.jpg",
+            { en: "FORUM GRONINGEN", zh: "格羅寧根論壇", tag: "城市文化客廳", img: "illus-04-forum-groningen.jpg", imgCover: true,
               desc: "這裡不僅是圖書館與電影院，更是充滿活力的城市文化客廳。登上頂樓觀景台，便能將整座格羅寧根古城的錯落屋頂與遠方地平線盡收眼底。" },
             { en: "SCHIERMONNIKOOG", zh: "斯希蒙尼克島", tag: "無車生態島嶼單車行", img: "illus-05-schiermonnikoog.jpg",
               desc: "斯希蒙尼克島以壯闊的自然海岸與寧靜的島村生活著稱，島上禁止私家車。學員搭渡輪抵達後以自行車環島，在沙灘與濕地間感受荷蘭獨特的自然生態。" },
@@ -1586,7 +1611,7 @@
                     <div class="flip-card-inner shadow-[4px_4px_0px_#1B4965]">
                         <div class="flip-card-front bg-white border-2 border-delftBlue flex flex-col">
                             <div class="relative shrink-0 aspect-[4/3] w-full bg-[#FAF6F0] border-b-2 border-delftBlue/15 overflow-hidden flex items-center">
-                                <img src="${item.img}" alt="${item.zh} 手冊插圖" loading="lazy" class="w-full h-auto">
+                                <img src="${item.img}" alt="${item.zh} 手冊插圖" loading="lazy" class="${item.imgCover ? 'absolute inset-0 w-full h-full object-cover' : 'w-full h-auto'}">
                                 ${item.insetImg ? `<img src="${item.insetImg}" alt="帕彭堡手冊插圖" loading="lazy" class="absolute left-2 top-2 w-[38%] rounded-md border-2 border-white shadow-[2px_2px_0px_#1B4965]">` : ''}
                             </div>
                             <div class="p-4 flex-1 flex flex-col justify-between">
@@ -1707,8 +1732,39 @@
                 } catch (e) {}
                 setTimeout(flush, 0);
             }
+            function postJson(payload) {
+                const controller = window.AbortController ? new AbortController() : null;
+                const timer = setTimeout(() => { try { controller && controller.abort(); } catch (e) {} }, TIMEOUT_MS);
+                return fetch(GAS_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload),
+                    credentials: 'omit',
+                    redirect: 'follow',
+                    cache: 'no-store',
+                    signal: controller ? controller.signal : undefined
+                }).then((res) => {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return res.text();
+                }).then((text) => {
+                    const result = JSON.parse(text);
+                    if (!result || typeof result !== 'object') throw new Error('bad response');
+                    return result;
+                }).finally(() => clearTimeout(timer));
+            }
+            function register(identity) {
+                if (!GAS_URL || !window.fetch || !identity) return Promise.resolve(null);
+                return postJson({
+                    action: 'register',
+                    data: { branch: identity.branch, enName: identity.enName }
+                }).catch(() => null);
+            }
+            function fetchLeaderboard() {
+                if (!GAS_URL || !window.fetch) return Promise.resolve(null);
+                return postJson({ action: 'leaderboard' }).catch(() => null);
+            }
             if (GAS_URL) setTimeout(flush, 4000);
-            return { send, flush };
+            return { send, flush, register, fetchLeaderboard };
         })();
 
         // ===== 4. 騎馬快跑小遊戲 =====
@@ -1821,6 +1877,18 @@
 
             const SAVED_NAME_KEY = 'nlcamp-player-name-v1';
             const MY_STATS_KEY = 'nlcamp-my-stats-v1';
+            const RIDER_NO_KEY = 'nlcamp-rider-no-v1';
+            const riderAssignModal = document.getElementById('rider-assign-modal');
+            const riderAssignMessage = document.getElementById('rider-assign-message');
+            const riderAssignBtn = document.getElementById('rider-assign-btn');
+            const riderBoardStatus = document.getElementById('rider-leaderboard-status');
+            const riderBoardTable = document.getElementById('rider-leaderboard-table');
+            const riderBoardBody = document.getElementById('rider-leaderboard-body');
+            let assignedRiderNo = 0;
+            let lastAssignedKey = '';
+            let riderPopupShownForKey = '';
+            let riderModalOnConfirm = null;
+            let startRequesting = false;
             try {
                 const saved = JSON.parse(localStorage.getItem(SAVED_NAME_KEY) || 'null');
                 if (saved && branchInput && enNameInput) {
@@ -1829,31 +1897,214 @@
                 }
             } catch (e) {}
 
+            function normalizeName(value) {
+                return (value || '').trim().replace(/\s+/g, ' ');
+            }
             function getPlayerIdentity() {
-                const branch = (branchInput?.value || '').trim().replace(/\s+/g, ' ') || '何嘉仁分校';
-                const enName = (enNameInput?.value || '').trim().replace(/\s+/g, ' ') || 'Rider';
-                return { branch, enName };
+                const branch = normalizeName(branchInput?.value);
+                const enName = normalizeName(enNameInput?.value);
+                return { branch, enName, ready: !!(branch && enName) };
             }
             function statsKey() {
                 const { branch, enName } = getPlayerIdentity();
                 return `${branch}__${enName}`.toLowerCase();
             }
+            function riderLabel(n) {
+                return `騎手 ${n} 號`;
+            }
+            function readCachedRiderNo(key) {
+                if (!key) return 0;
+                try {
+                    const map = JSON.parse(localStorage.getItem(RIDER_NO_KEY) || '{}') || {};
+                    const n = Number(map[key]);
+                    return Number.isInteger(n) && n > 0 ? n : 0;
+                } catch (e) { return 0; }
+            }
+            function writeCachedRiderNo(key, riderNo) {
+                if (!key || !(riderNo > 0)) return;
+                try {
+                    const map = JSON.parse(localStorage.getItem(RIDER_NO_KEY) || '{}') || {};
+                    map[key] = riderNo;
+                    localStorage.setItem(RIDER_NO_KEY, JSON.stringify(map));
+                } catch (e) {}
+            }
+            function rememberRiderNo(riderNo) {
+                const key = statsKey();
+                const n = Number(riderNo);
+                if (!key || !getPlayerIdentity().ready || !Number.isInteger(n) || n < 1) return 0;
+                assignedRiderNo = n;
+                lastAssignedKey = key;
+                writeCachedRiderNo(key, n);
+                return n;
+            }
+            function currentRiderNo() {
+                const id = getPlayerIdentity();
+                if (!id.ready) return 0;
+                const key = statsKey();
+                if (assignedRiderNo > 0 && lastAssignedKey === key) return assignedRiderNo;
+                return readCachedRiderNo(key);
+            }
             function readAllStats() {
                 try { return JSON.parse(localStorage.getItem(MY_STATS_KEY) || '{}') || {}; } catch (e) { return {}; }
             }
             function renderMyStats() {
-                const s = readAllStats()[statsKey()] || { total: 0, best: 1, runs: 0 };
-                const { branch, enName } = getPlayerIdentity();
-                const hasName = (branchInput?.value || '').trim() && (enNameInput?.value || '').trim();
-                if (myNameEl) myNameEl.textContent = hasName ? `${branch} • ${enName}` : '填好分校與英文名字就能開始累積';
-                if (myTotalEl) myTotalEl.textContent = String(s.total || 0);
+                const s = readAllStats()[statsKey()] || { bestScore: 0, best: 1, runs: 0 };
+                const id = getPlayerIdentity();
+                const no = currentRiderNo();
+                if (myNameEl) {
+                    if (no) myNameEl.textContent = riderLabel(no);
+                    else if (id.ready) myNameEl.textContent = '連線後會配發騎手編號';
+                    else myNameEl.textContent = '填好分校與英文名字就能開始挑戰';
+                }
+                const bestScore = (typeof s.bestScore === 'number')
+                    ? s.bestScore
+                    : ((s.runs === 1 && typeof s.total === 'number') ? s.total : 0);
+                if (myTotalEl) myTotalEl.textContent = String(bestScore || 0);
                 if (myBestEl) myBestEl.textContent = `Lv.${s.best || 1}`;
                 if (myRunsEl) myRunsEl.textContent = String(s.runs || 0);
             }
             function updatePlayerBadge() {
-                const { branch, enName } = getPlayerIdentity();
-                if (activePlayerBadge) activePlayerBadge.textContent = `選手：${branch} • ${enName}`;
+                const id = getPlayerIdentity();
+                const no = currentRiderNo();
+                if (activePlayerBadge) {
+                    if (no) activePlayerBadge.textContent = riderLabel(no);
+                    else if (id.ready) activePlayerBadge.textContent = '騎手編號尚未配發';
+                    else activePlayerBadge.textContent = '選手：尚未設定';
+                }
                 renderMyStats();
+            }
+            function closeRiderModal() {
+                if (riderAssignModal) riderAssignModal.classList.add('hidden');
+            }
+            function showRiderModal(message, buttonLabel, onConfirm) {
+                riderModalOnConfirm = typeof onConfirm === 'function' ? onConfirm : null;
+                if (riderAssignMessage) riderAssignMessage.textContent = message;
+                if (riderAssignBtn) riderAssignBtn.textContent = buttonLabel || '開始奔跑';
+                if (riderAssignModal) riderAssignModal.classList.remove('hidden');
+            }
+            function setStartBusy(busy) {
+                startRequesting = !!busy;
+                [startGameBtn, overlayStartBtn].forEach((btn) => {
+                    if (!btn) return;
+                    btn.disabled = !!busy;
+                    btn.classList.toggle('opacity-70', !!busy);
+                    btn.style.pointerEvents = busy ? 'none' : '';
+                });
+                if (startGameBtn) startGameBtn.textContent = busy ? '配發編號中…' : '▶ 開始奔跑';
+                if (overlayStartBtn) overlayStartBtn.textContent = busy ? '配發編號中…' : '立即出賽';
+            }
+            function renderLeaderboard(result) {
+                if (!riderBoardStatus || !riderBoardTable || !riderBoardBody) return;
+                const rows = result && result.ok && Array.isArray(result.rows) ? result.rows : null;
+                if (!rows) {
+                    riderBoardTable.classList.add('hidden');
+                    riderBoardStatus.classList.remove('hidden');
+                    riderBoardStatus.textContent = '排行榜暫時無法載入';
+                    return;
+                }
+                if (!rows.length) {
+                    riderBoardTable.classList.add('hidden');
+                    riderBoardStatus.classList.remove('hidden');
+                    riderBoardStatus.textContent = '目前還沒有排行資料';
+                    return;
+                }
+                const myNo = currentRiderNo();
+                const safe = [];
+                rows.forEach((row, index) => {
+                    const riderNo = Number(row && row.riderNo);
+                    const rawScore = (row && row.bestScore != null) ? row.bestScore : (row && row.totalScore);
+                    const bestScore = Number(rawScore);
+                    const rank = Number(row && row.rank);
+                    if (!Number.isInteger(riderNo) || riderNo < 1 || !isFinite(bestScore)) return;
+                    safe.push({
+                        rank: Number.isInteger(rank) && rank > 0 ? rank : index + 1,
+                        riderNo,
+                        bestScore: Math.floor(bestScore)
+                    });
+                });
+                riderBoardBody.replaceChildren();
+                safe.forEach((row) => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'border-b border-delftBlue/10' + (myNo && row.riderNo === myNo ? ' bg-dutchGold/25' : '');
+                    const tdRank = document.createElement('td');
+                    tdRank.className = 'py-2 pr-2 whitespace-nowrap';
+                    tdRank.textContent = String(row.rank);
+                    const tdRider = document.createElement('td');
+                    tdRider.className = 'py-2 pr-2';
+                    tdRider.textContent = riderLabel(row.riderNo);
+                    const tdScore = document.createElement('td');
+                    tdScore.className = 'py-2 text-right tabular-nums';
+                    tdScore.textContent = String(row.bestScore);
+                    tr.append(tdRank, tdRider, tdScore);
+                    riderBoardBody.appendChild(tr);
+                });
+                riderBoardStatus.classList.add('hidden');
+                riderBoardTable.classList.remove('hidden');
+            }
+            function refreshLeaderboard() {
+                if (!RecordSender.fetchLeaderboard) {
+                    renderLeaderboard(null);
+                    return;
+                }
+                RecordSender.fetchLeaderboard().then((result) => {
+                    renderLeaderboard(result);
+                }).catch(() => {
+                    renderLeaderboard(null);
+                });
+            }
+            function tryStartGame() {
+                if (startRequesting) return;
+                const id = getPlayerIdentity();
+                if (!id.ready) {
+                    showRiderModal('請先填寫何嘉仁分校與英文名字。', '好的', null);
+                    return;
+                }
+                try {
+                    localStorage.setItem(SAVED_NAME_KEY, JSON.stringify({ branch: id.branch, enName: id.enName }));
+                } catch (e) {}
+                const key = statsKey();
+                if (currentRiderNo() && riderPopupShownForKey === key) {
+                    updatePlayerBadge();
+                    resetAndStartGame();
+                    return;
+                }
+                setStartBusy(true);
+                const req = RecordSender.register ? RecordSender.register(id) : Promise.resolve(null);
+                req.then((result) => {
+                    setStartBusy(false);
+                    const serverNo = result && result.ok ? Number(result.riderNo) : 0;
+                    if (Number.isInteger(serverNo) && serverNo > 0) {
+                        rememberRiderNo(serverNo);
+                        updatePlayerBadge();
+                        riderPopupShownForKey = key;
+                        showRiderModal(`你是騎手 ${serverNo} 號`, '開始奔跑', resetAndStartGame);
+                        return;
+                    }
+                    const cached = currentRiderNo();
+                    if (cached) {
+                        updatePlayerBadge();
+                        riderPopupShownForKey = key;
+                        showRiderModal(`你是騎手 ${cached} 號`, '開始奔跑', resetAndStartGame);
+                        return;
+                    }
+                    assignedRiderNo = 0;
+                    lastAssignedKey = '';
+                    updatePlayerBadge();
+                    riderPopupShownForKey = key;
+                    showRiderModal('目前無法連線，騎手編號會在連線後配發。畫面上不會顯示你的名字。', '開始奔跑', resetAndStartGame);
+                }).catch(() => {
+                    setStartBusy(false);
+                    const cached = currentRiderNo();
+                    if (cached) {
+                        updatePlayerBadge();
+                        riderPopupShownForKey = key;
+                        showRiderModal(`你是騎手 ${cached} 號`, '開始奔跑', resetAndStartGame);
+                        return;
+                    }
+                    updatePlayerBadge();
+                    riderPopupShownForKey = key;
+                    showRiderModal('目前無法連線，騎手編號會在連線後配發。畫面上不會顯示你的名字。', '開始奔跑', resetAndStartGame);
+                });
             }
 
             function recordRun(runScore, stageReached, hurdles) {
@@ -1862,8 +2113,11 @@
                     localStorage.setItem(SAVED_NAME_KEY, JSON.stringify({ branch: (branchInput?.value || '').trim(), enName: (enNameInput?.value || '').trim() }));
                     const all = readAllStats();
                     const key = statsKey();
-                    const s = all[key] || { total: 0, best: 1, runs: 0 };
-                    s.total += runScore;
+                    const s = all[key] || { bestScore: 0, best: 1, runs: 0 };
+                    if (typeof s.bestScore !== 'number') {
+                        s.bestScore = (s.runs === 1 && typeof s.total === 'number') ? s.total : 0;
+                    }
+                    s.bestScore = Math.max(s.bestScore || 0, runScore);
                     s.best = Math.max(s.best || 1, stageReached);
                     s.runs += 1;
                     all[key] = s;
@@ -1876,6 +2130,7 @@
                         branch, enName, runScore, stage: stageReached, hurdles,
                         playedAt: new Date().toISOString()
                     });
+                    setTimeout(refreshLeaderboard, 1200);
                 } catch (e) {}
             }
 
@@ -2207,7 +2462,7 @@
                 const finalScore = Math.floor(score);
                 recordRun(finalScore, currentStage, hurdlesCleared);
                 if (overlayTitle) overlayTitle.textContent = `抵達 Lv.${currentStage} • 本局獲得 ${finalScore} 分！`;
-                if (overlaySubtitle) overlaySubtitle.textContent = '分數已加進你的累積總分，再挑戰一局，衝刺更高關卡！';
+                if (overlaySubtitle) overlaySubtitle.textContent = '您的成績已經上傳到大會';
                 if (overlayStartBtn) overlayStartBtn.textContent = '再玩一局';
                 overlay?.classList.remove('hidden');
             }
@@ -2590,8 +2845,22 @@
                 }
             }
 
-            startGameBtn?.addEventListener('click', resetAndStartGame);
-            overlayStartBtn?.addEventListener('click', resetAndStartGame);
+            startGameBtn?.addEventListener('click', tryStartGame);
+            overlayStartBtn?.addEventListener('click', tryStartGame);
+            riderAssignBtn?.addEventListener('click', () => {
+                const next = riderModalOnConfirm;
+                riderModalOnConfirm = null;
+                closeRiderModal();
+                if (typeof next === 'function') next();
+            });
+            riderAssignModal?.addEventListener('click', (e) => {
+                if (e.target === riderAssignModal) {
+                    const next = riderModalOnConfirm;
+                    riderModalOnConfirm = null;
+                    closeRiderModal();
+                    if (typeof next === 'function') next();
+                }
+            });
 
             jumpActionBtn?.addEventListener('pointerdown', (e) => { e.preventDefault(); triggerJump(); });
             jumpActionBtn?.addEventListener('click', (e) => { e.preventDefault(); triggerJump(); });
@@ -2622,6 +2891,7 @@
 
             window.__nlCampGameOnShow = function () {
                 updatePlayerBadge();
+                refreshLeaderboard();
                 requestAnimationFrame(() => resizeCanvas());
             };
 
