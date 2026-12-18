@@ -54,8 +54,9 @@ footer { padding-top: 3.4rem !important; }
 }
 
 /* --- D-pink: pale pink page background (cards, buttons, footer keep their colours) --- */
-body { background-color: #FCEEF1; }
-#top-bar { background-color: rgba(252, 238, 241, 0.95) !important; }
+/* P3 milky peach-pink */
+body { background-color: #FFF4F2; }
+#top-bar { background-color: rgba(255, 244, 242, 0.95) !important; }
 
 /* --- option E: hanging ornaments (replace the velvet ribbon) --- */
 .xm-top { position: relative; }
