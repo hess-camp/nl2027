@@ -1,0 +1,80 @@
+
+/* Christmas preview decorations: decorative only, never intercept clicks */
+.xm, .xm * { pointer-events: none !important; }
+.xm-top { width: 100%; position: relative; }
+.xm-center { position: absolute; left: 50%; transform: translateX(-50%); }
+.xm-divider { display: flex; justify-content: center; padding: 18px 0 2px; }
+.xm-divider img { width: 300px; height: auto; display: block; }
+footer { position: relative; }
+.xm-fl { position: absolute; left: 0; right: 0; background-repeat: repeat-x; background-position: left top; }
+@keyframes xmTw { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.xm-b0 .xm-glow { animation: xmTw 3.2s ease-in-out infinite; }
+.xm-b1 .xm-glow { animation: xmTw 3.8s ease-in-out infinite 0.9s; }
+.xm-b2 .xm-glow { animation: xmTw 4.4s ease-in-out infinite 1.7s; }
+@keyframes xmSway { 0%, 100% { transform: translateX(-50%) rotate(-2.2deg); } 50% { transform: translateX(-50%) rotate(2.2deg); } }
+.xm-sway { transform-origin: 50% 0; animation: xmSway 5.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .xm *, .xm-snow i { animation: none !important; } }
+@media (max-width: 639px) { .xm-divider img { width: 240px; } }
+
+.xm-top { height: 112px; }
+.xm-top + section { padding-top: 0.6rem !important; }
+.xm-ribbon { position: absolute; left: 0; right: 0; top: 0; height: 96px; background: url('ribbon.svg') center top / 240px 96px repeat-x; filter: drop-shadow(0 2px 2px rgba(27,73,101,0.10)); }
+.xm-mist { position: absolute; top: 22px; width: 72px; }
+footer { padding-top: 3.4rem !important; }
+.xm-fribbon { position: absolute; left: 0; right: 0; top: -4px; height: 60px; background: url('ribbon.svg') center top / 200px 80px repeat-x; }
+.xm-wreath { position: absolute; right: max(12px, calc((100% - 80rem) / 2 + 8px)); bottom: 8px; width: 70px; }
+@media (max-width: 1023px) { .xm-top { height: 100px; } .xm-ribbon { background-size: 200px 80px; height: 80px; } .xm-mist { width: 62px; top: 18px; } }
+@media (max-width: 639px) { .xm-wreath { width: 52px; right: 8px; } }
+
+/* --- D-pink: inline ribbon so the baubles can twinkle --- */
+.xm-ribbon, .xm-fribbon { background: none !important; overflow: hidden; }
+.xm-top, footer { overflow-x: clip; }
+.xm-ribbon { filter: drop-shadow(0 2px 2px rgba(27,73,101,0.10)); }
+.xm-rsvg { position: absolute; left: 50%; top: 0; transform: translateX(-50%); display: block; width: 6000px; height: 96px; max-width: none; overflow: visible; }
+.xm-fribbon .xm-rsvg { width: 5000px; height: 80px; }
+@media (max-width: 1023px) { .xm-ribbon .xm-rsvg { width: 5000px; height: 80px; } }
+
+/* gentle twinkle: a warm glow swells and fades, staggered across neighbouring baubles */
+.xm-halo { opacity: 0; }
+.xm-lit { opacity: 0; }
+@keyframes xmHalo { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes xmLit { 0%, 100% { opacity: 0; } 50% { opacity: 0.7; } }
+.xm-halo { animation: xmHalo 3.6s ease-in-out infinite; }
+.xm-lit { animation: xmLit 3.6s ease-in-out infinite; }
+.xm-ph0 { animation-delay: 0s; }
+.xm-ph1 { animation-delay: -0.6s; }
+.xm-ph2 { animation-delay: -1.2s; }
+.xm-ph3 { animation-delay: -1.8s; }
+.xm-ph4 { animation-delay: -2.4s; }
+.xm-ph5 { animation-delay: -3.0s; }
+@media (prefers-reduced-motion: reduce) {
+  .xm-halo, .xm-lit { animation: none !important; }
+  .xm-halo { opacity: 0.35; }
+  .xm-lit { opacity: 0.2; }
+}
+
+/* --- D-pink: pale pink page background (cards, buttons, footer keep their colours) --- */
+body { background-color: #FCEEF1; }
+#top-bar { background-color: rgba(252, 238, 241, 0.95) !important; }
+
+/* --- option E: hanging ornaments (replace the velvet ribbon) --- */
+.xm-top { position: relative; }
+.xh-layer, .xh-flayer { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; }
+.xh-layer { bottom: 0; overflow: hidden; }
+.xh-flayer { height: 64px; overflow: hidden; }
+.xh { position: absolute; top: 0; display: block; }
+.xh svg { display: block; overflow: visible; }
+.xh-spark { position: absolute; display: block; transform: translate(-50%, -50%); opacity: 0.85; }
+.xh-spark svg { display: block; }
+.xh-sw { transform-box: view-box; transform-origin: 0px 0px; animation-name: xhSway; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+@keyframes xhSway { 0%, 100% { transform: rotate(calc(-1 * var(--a))); } 50% { transform: rotate(var(--a)); } }
+.xh-mob { display: none; }
+@media (max-width: 767px) { .xh-desk { display: none; } .xh-mob { display: block; } }
+@media (prefers-reduced-motion: reduce) { .xh-sw { animation: none !important; transform: none !important; } }
+
+.xm-top { height: 168px; }
+@media (max-width: 1023px) { .xm-top { height: 160px; } }
+@media (max-width: 767px) { .xm-top { height: 150px; } }
+footer { padding-top: 5.2rem !important; }
+footer { padding-top: 5.2rem !important; }
+footer { padding-top: 5.2rem !important; }
