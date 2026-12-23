@@ -437,34 +437,38 @@
             display: grid;
             grid-template-columns: 1fr;
             gap: 0.35rem;
-            padding-top: 0.55rem;
+            padding-top: 0.35rem;
+            grid-template-areas:
+                "portrait"
+                "head"
+                "body"
+                "sign"
+                "action";
         }
         .welcome-letter-head { grid-area: head; }
         .welcome-letter-portrait { grid-area: portrait; }
         .welcome-letter-body { grid-area: body; }
         .welcome-letter-sign { grid-area: sign; }
         .welcome-letter-close { grid-area: action; }
-        .welcome-letter-layout {
-            grid-template-areas:
-                "head"
-                "portrait"
-                "body"
-                "sign"
-                "action";
-        }
+        .welcome-letter-main { display: contents; }
+        .welcome-letter-main > .welcome-letter-flag { display: none; }
         .welcome-letter-portrait {
-            margin: 0.1rem auto 0.45rem;
-            width: 11.6rem;
+            margin: 0 -1.15rem 0.55rem;
+            width: auto;
+            height: 17.5rem;
+            background: #E7F1F6;
         }
         .welcome-letter-portrait img {
             display: block;
             width: 100%;
-            height: auto;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
         }
         .welcome-letter-head {
             display: flex;
             align-items: flex-end;
-            justify-content: space-between;
+            justify-content: flex-start;
             gap: 0.6rem;
             margin-bottom: 0.2rem;
             padding-right: 3.1rem;
@@ -475,35 +479,51 @@
             display: block;
             flex-shrink: 0;
         }
-        .welcome-letter-stamp {
-            width: 3.4rem;
-            height: 3.4rem;
-            pointer-events: none;
-            flex-shrink: 0;
-            margin-bottom: 0.45rem;
-        }
         @media (min-width: 768px) {
+            .welcome-letter-sheet {
+                padding: 0;
+                display: flex;
+                flex-direction: column;
+            }
+            .welcome-letter-flag { display: none; }
+            .welcome-letter-main > .welcome-letter-flag {
+                display: block;
+                margin: 0 -1.45rem 0.7rem;
+            }
             .welcome-letter-layout {
-                grid-template-columns: 18.2rem minmax(0, 1fr);
+                grid-template-columns: 42% minmax(0, 1fr);
                 grid-template-areas:
-                    "portrait head"
-                    "portrait body"
-                    "portrait sign"
-                    "portrait action";
-                gap: 0.35rem 1.35rem;
-                align-items: start;
+                    "portrait main"
+                    "portrait main"
+                    "portrait main"
+                    "portrait main";
+                gap: 0;
+                align-items: stretch;
+                padding: 0;
+                flex: 1;
+                min-height: 100%;
             }
+            .welcome-letter-main {
+                display: flex;
+                flex-direction: column;
+                grid-area: main;
+                padding: 0 1.45rem 1.35rem;
+                min-width: 0;
+            }
+            .welcome-letter-close { margin-top: auto; }
             .welcome-letter-portrait {
-                width: auto;
-                margin: 0.15rem 0 0.2rem;
-                padding: 0.55rem 0.4rem 0;
-                border-radius: 1rem;
-                background: linear-gradient(180deg, #E7F1F6 0%, #D5E6EF 100%);
-                border: 2px solid rgba(27, 73, 101, 0.16);
-                align-self: start;
+                margin: 0;
+                height: auto;
+                min-height: 100%;
+                align-self: stretch;
+                background: #E4EEF3;
             }
+            .welcome-letter-head,
+            .welcome-letter-body,
+            .welcome-letter-sign,
+            .welcome-letter-close { margin-left: 0; }
             .welcome-letter-mill { width: 8.6rem; }
-            .welcome-letter-stamp { width: 3.7rem; height: 3.7rem; }
+            .welcome-letter-x { right: 1.15rem; }
         }
         .welcome-letter-toolbar {
             position: sticky;
@@ -1539,25 +1559,23 @@
                 <figure class="welcome-letter-portrait">
                     <img src="scott-moesker.webp" alt="Scott Moesker" width="420" height="432">
                 </figure>
-                <div class="welcome-letter-head">
-                    <img class="welcome-letter-mill" src="welcome-windmill.webp" alt="" width="196" height="280">
-                    <svg class="welcome-letter-stamp" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
-                        <rect x="8" y="10" width="56" height="52" rx="3" fill="#F7FBFC" stroke="#1B4965" stroke-width="2.2"/>
-                        <rect x="14" y="16" width="44" height="40" rx="2" fill="none" stroke="#1B4965" stroke-width="1.2"/>
-                        <circle cx="36" cy="36" r="12" fill="none" stroke="#AE1C28" stroke-width="1.7"/>
-                    </svg>
+                <div class="welcome-letter-main">
+                    <div class="welcome-letter-flag" aria-hidden="true"></div>
+                    <div class="welcome-letter-head">
+                        <img class="welcome-letter-mill" src="welcome-windmill.webp" alt="" width="196" height="280">
+                    </div>
+                    <div class="welcome-letter-body" id="welcome-letter-text">
+                        <p>優質的海外學習，來自細緻的規劃。</p>
+                        <p>何嘉仁國際夏令營由專業教學團隊統籌設計，為學員打造安全且有深度的沉浸式學習體驗。</p>
+                        <p>這段歷程不僅有助於拓展國際視野，更可增進生活素養與環境適應力，養成開放且正向的學習態度。</p>
+                        <p>誠摯邀請孩子一同走向世界，展開一段充滿趣味、勇氣與成長價值的海外學習旅程。</p>
+                    </div>
+                    <div class="welcome-letter-sign">
+                        <div class="welcome-letter-name">Scott Moesker</div>
+                        <div class="welcome-letter-title">Camp Project Manager</div>
+                    </div>
+                    <button type="button" class="welcome-letter-close" data-welcome-close>開始瀏覽</button>
                 </div>
-                <div class="welcome-letter-body" id="welcome-letter-text">
-                    <p>優質的海外學習，來自細緻的規劃。</p>
-                    <p>何嘉仁國際夏令營由專業教學團隊統籌設計，為學員打造安全且有深度的沉浸式學習體驗。</p>
-                    <p>這段歷程不僅有助於拓展國際視野，更可增進生活素養與環境適應力，養成開放且正向的學習態度。</p>
-                    <p>誠摯邀請孩子一同走向世界，展開一段充滿趣味、勇氣與成長價值的海外學習旅程。</p>
-                </div>
-                <div class="welcome-letter-sign">
-                    <div class="welcome-letter-name">Scott Moesker</div>
-                    <div class="welcome-letter-title">Camp Project Manager</div>
-                </div>
-                <button type="button" class="welcome-letter-close" data-welcome-close>開始瀏覽</button>
             </div>
         </div>
         </div>
