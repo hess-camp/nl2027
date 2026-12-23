@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>2027 何嘉仁荷蘭國際領袖營 | HESS Netherlands International Leadership Camp</title>
-    <meta name="description" content="2027 何嘉仁荷蘭國際領袖營：2027/7/9–7/25，共 17 天。營隊理念、課程與師資、營地與餐食、專業馬術學校、8 個遊學景點與學生回饋。">
+    <meta name="description" content="2027 何嘉仁荷蘭國際領袖營：2027/7/9–7/25，共 17 天。營隊理念、行程、課程與師資、營地與餐食、專業馬術學校、8 個遊學景點與學生回饋。">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -370,6 +370,122 @@
             .neon-slogan { animation: neon-run 4.5s ease-in-out infinite; }
         }
 
+        /* 行程：每日圓角卡片與時間軸 */
+        .itin-timeline {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 1rem;
+        }
+        @media (min-width: 768px) {
+            .itin-timeline { grid-template-columns: 1fr 1fr; gap: 1.15rem; }
+        }
+        .itin-card {
+            position: relative;
+            background: #fff;
+            border: 2px solid rgba(27, 73, 101, 0.18);
+            border-radius: 1.5rem;
+            padding: 1rem 1rem 1.05rem 1rem;
+            box-shadow: 4px 4px 0 rgba(27, 73, 101, 0.12);
+            overflow: hidden;
+        }
+        .itin-card::before {
+            content: "";
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 0.45rem;
+            background: var(--itin-accent, #FF6B00);
+        }
+        .itin-card:nth-child(4n+1) { --itin-accent: #FF6B00; }
+        .itin-card:nth-child(4n+2) { --itin-accent: #38A3A5; }
+        .itin-card:nth-child(4n+3) { --itin-accent: #F4A261; }
+        .itin-card:nth-child(4n+4) { --itin-accent: #1B4965; }
+        .itin-head {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin-bottom: 0.85rem;
+            padding-left: 0.35rem;
+        }
+        .itin-emoji {
+            flex-shrink: 0;
+            width: 2.6rem;
+            height: 2.6rem;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            background: #FFF4F2;
+            border: 2px solid rgba(27, 73, 101, 0.12);
+        }
+        .itin-day {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: #38A3A5;
+        }
+        .itin-date {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: #1B4965;
+            line-height: 1.25;
+        }
+        .itin-slot { padding-left: 0.35rem; }
+        .itin-slot + .itin-slot { margin-top: 0.7rem; }
+        .itin-slot-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.78rem;
+            font-weight: 800;
+            border-radius: 999px;
+            padding: 0.15rem 0.65rem;
+            margin-bottom: 0.4rem;
+        }
+        .itin-slot-am .itin-slot-label {
+            background: rgba(56, 163, 165, 0.16);
+            color: #1B6B6D;
+        }
+        .itin-slot-pm .itin-slot-label {
+            background: rgba(255, 107, 0, 0.14);
+            color: #C45300;
+        }
+        .itin-items {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+        .itin-items li {
+            background: #FAF6F0;
+            border: 1.5px solid rgba(27, 73, 101, 0.12);
+            border-radius: 999px;
+            padding: 0.28rem 0.7rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #1B4965;
+            line-height: 1.4;
+        }
+        .itin-empty {
+            color: rgba(27, 73, 101, 0.55);
+            font-weight: 700;
+            padding-left: 0.15rem;
+        }
+        .itin-note {
+            border-radius: 1.25rem;
+            background: #fff;
+            border: 2px dashed rgba(27, 73, 101, 0.28);
+            padding: 0.95rem 1.1rem;
+            font-weight: 700;
+            color: #1B4965;
+            text-align: center;
+            line-height: 1.6;
+        }
+
     </style>
     <link rel="stylesheet" href="xmas/xmas.css">
 </head>
@@ -385,12 +501,13 @@
 
             <!-- 電腦版：單元連結直接放在細長列上 -->
             <nav aria-label="目錄" class="hidden lg:flex items-stretch h-full gap-1 text-[15px] font-bold">
-                <button type="button" data-panel-btn="spirit" class="bar-link is-active px-2.5 h-full text-delftBlue hover:text-dutchOrange cursor-pointer">營隊理念</button>
-                <button type="button" data-panel-btn="courses" class="bar-link px-2.5 h-full text-delftBlue hover:text-dutchOrange cursor-pointer">課程與師資</button>
-                <button type="button" data-panel-btn="base" class="bar-link px-2.5 h-full text-delftBlue hover:text-dutchOrange cursor-pointer">營地與餐食</button>
-                <button type="button" data-panel-btn="horse" class="bar-link px-2.5 h-full text-delftBlue hover:text-dutchOrange cursor-pointer">專業馬術學校</button>
-                <button type="button" data-panel-btn="excursions" class="bar-link px-2.5 h-full text-delftBlue hover:text-dutchOrange cursor-pointer">遊學景點</button>
-                <button type="button" data-panel-btn="feedback" class="bar-link px-2.5 h-full text-delftBlue hover:text-dutchOrange cursor-pointer">學生回饋</button>
+                <button type="button" data-panel-btn="spirit" class="bar-link is-active px-2 h-full text-delftBlue hover:text-dutchOrange cursor-pointer">營隊理念</button>
+                <button type="button" data-panel-btn="itinerary" class="bar-link px-2 h-full text-delftBlue hover:text-dutchOrange cursor-pointer">行程</button>
+                <button type="button" data-panel-btn="courses" class="bar-link px-2 h-full text-delftBlue hover:text-dutchOrange cursor-pointer">課程與師資</button>
+                <button type="button" data-panel-btn="base" class="bar-link px-2 h-full text-delftBlue hover:text-dutchOrange cursor-pointer">營地與餐食</button>
+                <button type="button" data-panel-btn="horse" class="bar-link px-2 h-full text-delftBlue hover:text-dutchOrange cursor-pointer">專業馬術學校</button>
+                <button type="button" data-panel-btn="excursions" class="bar-link px-2 h-full text-delftBlue hover:text-dutchOrange cursor-pointer">遊學景點</button>
+                <button type="button" data-panel-btn="feedback" class="bar-link px-2 h-full text-delftBlue hover:text-dutchOrange cursor-pointer">學生回饋</button>
             </nav>
 
             <!-- 手機版：只有一顆小小的「單元」按鈕 -->
@@ -400,6 +517,7 @@
                 </button>
                 <div id="menu-sheet" class="hidden absolute right-0 top-11 w-60 rounded-2xl bg-white border-2 border-delftBlue shadow-[4px_4px_0px_#38A3A5] p-2">
                     <button type="button" data-panel-btn="spirit" class="menu-item w-full text-left px-3 py-2.5 rounded-xl text-base font-bold text-delftBlue hover:bg-polderCream cursor-pointer">營隊理念</button>
+                    <button type="button" data-panel-btn="itinerary" class="menu-item w-full text-left px-3 py-2.5 rounded-xl text-base font-bold text-delftBlue hover:bg-polderCream cursor-pointer">行程</button>
                     <button type="button" data-panel-btn="courses" class="menu-item w-full text-left px-3 py-2.5 rounded-xl text-base font-bold text-delftBlue hover:bg-polderCream cursor-pointer">課程與師資</button>
                     <button type="button" data-panel-btn="base" class="menu-item w-full text-left px-3 py-2.5 rounded-xl text-base font-bold text-delftBlue hover:bg-polderCream cursor-pointer">營地與餐食</button>
                     <button type="button" data-panel-btn="horse" class="menu-item w-full text-left px-3 py-2.5 rounded-xl text-base font-bold text-delftBlue hover:bg-polderCream cursor-pointer">專業馬術學校</button>
@@ -526,8 +644,9 @@
         </div>
 
         <!-- 單元按鈕：放在內文裡，不黏在畫面上 -->
-        <nav id="section-tabs" aria-label="營隊資訊單元" class="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <nav id="section-tabs" aria-label="營隊資訊單元" class="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2.5">
             <button type="button" data-panel-btn="spirit" class="panel-btn is-active px-3 py-3 rounded-2xl bg-white text-delftBlue border-2 border-delftBlue/30 text-[15px] sm:text-base font-bold leading-snug transition-all cursor-pointer">營隊理念</button>
+            <button type="button" data-panel-btn="itinerary" class="panel-btn px-3 py-3 rounded-2xl bg-white text-delftBlue border-2 border-delftBlue/30 text-[15px] sm:text-base font-bold leading-snug transition-all cursor-pointer">行程</button>
             <button type="button" data-panel-btn="courses" class="panel-btn px-3 py-3 rounded-2xl bg-white text-delftBlue border-2 border-delftBlue/30 text-[15px] sm:text-base font-bold leading-snug transition-all cursor-pointer">課程與師資</button>
             <button type="button" data-panel-btn="base" class="panel-btn px-3 py-3 rounded-2xl bg-white text-delftBlue border-2 border-delftBlue/30 text-[15px] sm:text-base font-bold leading-snug transition-all cursor-pointer">營地與餐食</button>
             <button type="button" data-panel-btn="horse" class="panel-btn px-3 py-3 rounded-2xl bg-white text-delftBlue border-2 border-delftBlue/30 text-[15px] sm:text-base font-bold leading-snug transition-all cursor-pointer">專業馬術學校</button>
@@ -844,7 +963,105 @@
                     </article>
                 </div>
             </div>
+            <div class="flex justify-end"><button type="button" data-next-panel="itinerary" class="next-btn px-5 py-3 rounded-2xl bg-white border-2 border-delftBlue text-delftBlue text-base font-bold shadow-[3px_3px_0px_#FF6B00] cursor-pointer">繼續探索：行程 →</button></div>
+        </section>
+
+        <!-- 單元：行程 -->
+        <section id="panel-itinerary" data-content-panel class="hidden space-y-6">
+            <div class="rounded-3xl bg-white p-6 sm:p-8 border-2 border-delftBlue shadow-[6px_6px_0px_#FF6B00]">
+                <span class="text-sm font-bold tracking-widest text-canalTeal uppercase">ITINERARY 行程</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-delftBlue mt-1">行程</h2>
+                <p class="text-base sm:text-lg font-bold text-delftBlue/80 mt-2">2027/7/9（五）– 7/25（日）</p>
+            </div>
+            <ol class="itin-timeline">
+                <li class="itin-card">
+                    <div class="itin-head"><span class="itin-emoji" aria-hidden="true">✈️</span><div><div class="itin-day">DAY 1</div><div class="itin-date">7/9（五）</div></div></div>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><p class="itin-empty">—</p></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul class="itin-items"><li>桃園機場集合</li><li>啟程歐洲</li></ul></div>
+                </li>
+                <li class="itin-card">
+                    <div class="itin-head"><span class="itin-emoji" aria-hidden="true">🌷</span><div><div class="itin-day">DAY 2</div><div class="itin-date">7/10（六）</div></div></div>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul class="itin-items"><li>抵達荷蘭</li><li>桑斯安斯風車村</li><li>風車村船遊</li><li>木鞋博物館</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul class="itin-items"><li>營地導覽</li><li>團隊建立</li><li>迎新餐會</li></ul></div>
+                </li>
+                <li class="itin-card">
+                    <div class="itin-head"><span class="itin-emoji" aria-hidden="true">📚</span><div><div class="itin-day">DAY 3</div><div class="itin-date">7/11（日）</div></div></div>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul class="itin-items"><li>馬術基本知識</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul class="itin-items"><li>初階馬匹照護課程</li><li>馬廄日常、清潔與保養</li><li>安全破冰與情緒解讀</li><li>交誼時間</li></ul></div>
+                </li>
+                <li class="itin-card">
+                    <div class="itin-head"><span class="itin-emoji" aria-hidden="true">🍳</span><div><div class="itin-day">DAY 4</div><div class="itin-date">7/12（一）</div></div></div>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul class="itin-items"><li>荷蘭歷史與生活</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul class="itin-items"><li>進階馬匹照護課程</li><li>牽繩打結、餵食實作</li><li>散步與基礎指令</li><li>定向挑戰任務</li><li>廚藝大挑戰</li></ul></div>
+                </li>
+                <li class="itin-card">
+                    <div class="itin-head"><span class="itin-emoji" aria-hidden="true">⛵</span><div><div class="itin-day">DAY 5</div><div class="itin-date">7/13（二）</div></div></div>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul class="itin-items"><li>恩克赫伊森</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul class="itin-items"><li>港口觀船與攝影</li><li>南海博物館</li><li>歐式晚餐／餐桌禮儀</li></ul></div>
+                </li>
+                <li class="itin-card">
+                    <div class="itin-head"><span class="itin-emoji" aria-hidden="true">🧗</span><div><div class="itin-day">DAY 6</div><div class="itin-date">7/14（三）</div></div></div>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul class="itin-items"><li>創新與永續</li><li>風力發電 DIY</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul class="itin-items"><li>高空繩索攀爬</li><li>赤腳步道</li><li>馬術鑑測</li><li>卡門騎術學校餐會</li></ul></div>
+                </li>
+                <li class="itin-card">
+                    <div class="itin-head"><span class="itin-emoji" aria-hidden="true">🏛️</span><div><div class="itin-day">DAY 7</div><div class="itin-date">7/15（四）</div></div></div>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul class="itin-items"><li>國際實作交流</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul class="itin-items"><li>格羅寧根博物館</li><li>格羅寧根論壇</li><li>走訪大學城</li><li>專題研討</li></ul></div>
+                </li>
+                <li class="itin-card">
+                    <div class="itin-head"><span class="itin-emoji" aria-hidden="true">📝</span><div><div class="itin-day">DAY 8</div><div class="itin-date">7/16（五）</div></div></div>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul class="itin-items"><li>騎乘迷你馬</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul class="itin-items"><li>青少年馬術活動</li><li>專題研討</li></ul></div>
+                </li>
+                <li class="itin-card">
+                    <div class="itin-head"><span class="itin-emoji" aria-hidden="true">🎨</span><div><div class="itin-day">DAY 9</div><div class="itin-date">7/17（六）</div></div></div>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul class="itin-items"><li>藝術與設計</li><li>跳跳球平衡訓練</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul class="itin-items"><li>梵谷風格創作</li><li>騎乘迷你馬</li><li>乳牛牧場</li><li>BBQ 派對</li></ul></div>
+                </li>
+                <li class="itin-card">
+                    <div class="itin-head"><span class="itin-emoji" aria-hidden="true">🚲</span><div><div class="itin-day">DAY 10</div><div class="itin-date">7/18（日）</div></div></div>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul class="itin-items"><li>斯希蒙尼克島</li><li>渡輪體驗</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul class="itin-items"><li>鐵馬環島趣</li><li>專題研討</li></ul></div>
+                </li>
+                <li class="itin-card">
+                    <div class="itin-head"><span class="itin-emoji" aria-hidden="true">🏅</span><div><div class="itin-day">DAY 11</div><div class="itin-date">7/19（一）</div></div></div>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul class="itin-items"><li>騎乘迷你馬</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul class="itin-items"><li>運動競賽</li><li>團隊合作與研習</li></ul></div>
+                </li>
+                <li class="itin-card">
+                    <div class="itin-head"><span class="itin-emoji" aria-hidden="true">🚤</span><div><div class="itin-day">DAY 12</div><div class="itin-date">7/20（二）</div></div></div>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul class="itin-items"><li>遊歷首都</li><li>梵谷博物館</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul class="itin-items"><li>NEMO 科博館</li><li>運河遊船</li></ul></div>
+                </li>
+                <li class="itin-card">
+                    <div class="itin-head"><span class="itin-emoji" aria-hidden="true">🎤</span><div><div class="itin-day">DAY 13</div><div class="itin-date">7/21（三）</div></div></div>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul class="itin-items"><li>彈跳床健身</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul class="itin-items"><li>成果發表準備與展演</li><li>騎乘迷你馬</li><li>德國小知識</li></ul></div>
+                </li>
+                <li class="itin-card">
+                    <div class="itin-head"><span class="itin-emoji" aria-hidden="true">🚢</span><div><div class="itin-day">DAY 14</div><div class="itin-date">7/22（四）</div></div></div>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul class="itin-items"><li>邁爾造船廠</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul class="itin-items"><li>賓士工廠</li><li>惜別晚宴</li></ul></div>
+                </li>
+                <li class="itin-card">
+                    <div class="itin-head"><span class="itin-emoji" aria-hidden="true">🛫</span><div><div class="itin-day">DAY 15</div><div class="itin-date">7/23（五）</div></div></div>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul class="itin-items"><li>空中巴士工廠</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul class="itin-items"><li>回到荷蘭</li></ul></div>
+                </li>
+                <li class="itin-card">
+                    <div class="itin-head"><span class="itin-emoji" aria-hidden="true">🌈</span><div><div class="itin-day">DAY 16</div><div class="itin-date">7/24（六）</div></div></div>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul class="itin-items"><li>啟程台北</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul class="itin-items"><li>快樂返航</li></ul></div>
+                </li>
+                <li class="itin-card">
+                    <div class="itin-head"><span class="itin-emoji" aria-hidden="true">🏠</span><div><div class="itin-day">DAY 17</div><div class="itin-date">7/25（日）</div></div></div>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul class="itin-items"><li>抵達桃園機場</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul class="itin-items"><li>溫暖的家</li></ul></div>
+                </li>
+            </ol>
             <div class="flex justify-end"><button type="button" data-next-panel="courses" class="next-btn px-5 py-3 rounded-2xl bg-white border-2 border-delftBlue text-delftBlue text-base font-bold shadow-[3px_3px_0px_#FF6B00] cursor-pointer">繼續探索：課程與師資 →</button></div>
+            <p class="itin-note">帶團教師將參考天氣視實際狀況，機動調整景點或活動順序</p>
         </section>
 
         <!-- 單元 2：課程與師資 -->
