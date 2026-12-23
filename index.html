@@ -370,6 +370,161 @@
             .neon-slogan { animation: neon-run 4.5s ease-in-out infinite; }
         }
 
+        /* 歡迎信：第一次造訪才出現 */
+        #welcome-letter {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 0.75rem;
+        }
+        @media (min-width: 640px) {
+            #welcome-letter { align-items: center; padding: 1.25rem; }
+        }
+        #welcome-letter[hidden] { display: none !important; }
+        .welcome-letter-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(27, 73, 101, 0.58);
+        }
+        .welcome-letter-card {
+            position: relative;
+            z-index: 1;
+            width: min(36rem, 100%);
+            max-height: calc(100dvh - 1.5rem);
+            padding: 7px;
+            border-radius: 0.45rem 1.2rem 1.2rem 1.2rem;
+            background:
+                repeating-conic-gradient(#1B4965 0 25%, #F4F8FA 0 50%) 0 0 / 14px 14px;
+            box-shadow: 0 18px 48px rgba(27, 73, 101, 0.3), 7px 7px 0 #AE1C28;
+        }
+        @media (min-width: 640px) {
+            .welcome-letter-card { max-height: calc(100dvh - 2.5rem); }
+        }
+        .welcome-letter-sheet {
+            position: relative;
+            max-height: calc(100dvh - 1.5rem - 14px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            background-color: #FBF6EE;
+            background-image:
+                radial-gradient(rgba(27, 73, 101, 0.045) 0.7px, transparent 0.7px),
+                linear-gradient(180deg, #FFF9F1 0%, #F6EEE2 100%);
+            background-size: 8px 8px, auto;
+            border-radius: 0.2rem 0.85rem 0.85rem 0.85rem;
+            padding: 0 1.15rem 1.2rem;
+            color: #1B4965;
+        }
+        @media (min-width: 640px) {
+            .welcome-letter-sheet { padding: 0 1.7rem 1.45rem; max-height: calc(100dvh - 2.5rem - 14px); }
+        }
+        .welcome-letter-flag {
+            height: 6px;
+            margin: 0 -1.15rem 0.85rem;
+            background: linear-gradient(#AE1C28 0 33.33%, #FFFFFF 33.33% 66.66%, #21468B 66.66% 100%);
+        }
+        @media (min-width: 640px) {
+            .welcome-letter-flag { margin-left: -1.7rem; margin-right: -1.7rem; }
+        }
+        .welcome-letter-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.6rem;
+            min-height: 3.6rem;
+            margin-bottom: 0.35rem;
+        }
+        .welcome-letter-mill {
+            width: 3.5rem;
+            height: auto;
+            display: block;
+            flex-shrink: 0;
+        }
+        @media (min-width: 640px) {
+            .welcome-letter-mill { width: 4.3rem; }
+        }
+        .welcome-letter-stamp {
+            width: 3.15rem;
+            height: 3.15rem;
+            pointer-events: none;
+            flex-shrink: 0;
+            margin-top: 0.15rem;
+            margin-right: 3.1rem;
+        }
+        .welcome-letter-x {
+            position: sticky;
+            top: 0.4rem;
+            float: right;
+            z-index: 3;
+            width: 2.75rem;
+            height: 2.75rem;
+            margin: 0 0 0.15rem 0.4rem;
+            border: 2px solid #1B4965;
+            border-radius: 999px;
+            background: #fff;
+            color: #1B4965;
+            font-size: 1.45rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .welcome-letter-x:focus-visible,
+        .welcome-letter-close:focus-visible {
+            outline: 3px solid #FF6B00;
+            outline-offset: 2px;
+        }
+        .welcome-letter-body {
+            clear: both;
+            padding-top: 0.15rem;
+        }
+        .welcome-letter-body p {
+            margin: 0 0 0.85rem;
+            font-size: 1.02rem;
+            line-height: 1.8;
+            color: #1B4965;
+        }
+        .welcome-letter-sign {
+            display: flex;
+            align-items: flex-end;
+            gap: 0.85rem;
+            margin-top: 0.4rem;
+            margin-bottom: 0.35rem;
+        }
+        .welcome-letter-sign img {
+            width: 5.6rem;
+            height: auto;
+            flex-shrink: 0;
+            display: block;
+        }
+        .welcome-letter-name {
+            font-family: "Kaushan Script", cursive;
+            font-size: 1.7rem;
+            line-height: 1.15;
+            color: #1B4965;
+        }
+        .welcome-letter-title {
+            margin-top: 0.15rem;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #1B4965;
+        }
+        .welcome-letter-close {
+            display: block;
+            width: 100%;
+            margin-top: 1.15rem;
+            padding: 0.8rem 1rem;
+            border: 2px solid #1B4965;
+            border-radius: 0.9rem;
+            background: #1B4965;
+            color: #fff;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 3px 3px 0 #AE1C28;
+        }
+        body.welcome-letter-open { overflow: hidden; }
+
     </style>
     <link rel="stylesheet" href="xmas/xmas.css">
 </head>
@@ -1322,7 +1477,101 @@
         </div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3 text-[11px] text-white/50 text-center">Designed and Managed by EERD</div>
     </footer>
+
+    <div id="welcome-letter" hidden role="dialog" aria-modal="true" aria-labelledby="welcome-letter-text">
+        <div class="welcome-letter-backdrop" data-welcome-close></div>
+        <div class="welcome-letter-card">
+        <div class="welcome-letter-sheet">
+            <div class="welcome-letter-flag" aria-hidden="true"></div>
+            <button type="button" class="welcome-letter-x" data-welcome-close aria-label="關閉">×</button>
+            <div class="welcome-letter-head">
+                <img class="welcome-letter-mill" src="welcome-windmill.webp" alt="" width="196" height="280">
+                <svg class="welcome-letter-stamp" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
+                    <rect x="8" y="10" width="56" height="52" rx="3" fill="#F7FBFC" stroke="#1B4965" stroke-width="2"/>
+                    <rect x="13" y="15" width="46" height="42" rx="2" fill="none" stroke="#1B4965" stroke-width="1" stroke-dasharray="2.2 2"/>
+                    <circle cx="36" cy="36" r="13" fill="none" stroke="#AE1C28" stroke-width="1.6" opacity="0.85"/>
+                    <path d="M20 36h32M36 20v32" stroke="#1B4965" stroke-width="1" opacity="0.35"/>
+                </svg>
+            </div>
+            <div class="welcome-letter-body" id="welcome-letter-text">
+                <p>優質的海外學習，來自細緻的規劃。</p>
+                <p>何嘉仁國際夏令營由專業教學團隊統籌設計，為學員打造安全且有深度的沉浸式學習體驗。</p>
+                <p>這段歷程不僅有助於拓展國際視野，更可增進生活素養與環境適應力，養成開放且正向的學習態度。</p>
+                <p>誠摯邀請孩子一同走向世界，展開一段充滿趣味、勇氣與成長價值的海外學習旅程。</p>
+            </div>
+            <div class="welcome-letter-sign">
+                <img src="scott-moesker.webp" alt="Scott Moesker" width="420" height="432">
+                <div>
+                    <div class="welcome-letter-name">Scott Moesker</div>
+                    <div class="welcome-letter-title">Camp Project Manager</div>
+                </div>
+            </div>
+            <button type="button" class="welcome-letter-close" data-welcome-close>開始瀏覽</button>
+        </div>
+        </div>
+    </div>
+
     <script>
+        // ===== 歡迎信：關閉後寫入 localStorage，同一瀏覽器不再出現 =====
+        (function () {
+            const KEY = 'nl2027-welcome-letter-seen';
+            const root = document.getElementById('welcome-letter');
+            if (!root) return;
+            const sheet = root.querySelector('.welcome-letter-sheet');
+            const closeBtn = root.querySelector('.welcome-letter-close');
+            let lastFocus = null;
+
+            function seen() {
+                try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+            }
+            function markSeen() {
+                try { localStorage.setItem(KEY, '1'); } catch (e) {}
+            }
+            function focusables() {
+                return Array.from(root.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+                    .filter((el) => !el.hasAttribute('disabled') && el.offsetParent !== null);
+            }
+            function openLetter() {
+                lastFocus = document.activeElement;
+                root.hidden = false;
+                document.body.classList.add('welcome-letter-open');
+                (closeBtn || sheet).focus();
+            }
+            function closeLetter() {
+                if (root.hidden) return;
+                markSeen();
+                root.hidden = true;
+                document.body.classList.remove('welcome-letter-open');
+                if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+            }
+
+            if (!seen()) openLetter();
+
+            root.addEventListener('click', (e) => {
+                if (e.target.closest('[data-welcome-close]')) closeLetter();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (root.hidden) return;
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    closeLetter();
+                    return;
+                }
+                if (e.key !== 'Tab') return;
+                const items = focusables();
+                if (!items.length) return;
+                const first = items[0];
+                const last = items[items.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            });
+        })();
+
         // ===== 0. 開場奔馬：每訪播放一次，不擋點擊；?gallop=1 可重播，?gallop=0 略過 =====
         (function () {
             try {
