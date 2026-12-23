@@ -572,119 +572,75 @@
         }
         body.welcome-letter-open { overflow: hidden; }
 
-        /* 行程：手機維持直式三欄表；桌機改為日期橫向捲動 */
-        .itin-desk { display: none; }
-        @media (min-width: 1024px) {
-            .itin-table-wrap { display: none; }
-            .itin-desk { display: block; }
-        }
-        .itin-scroll-shell { position: relative; }
-        .itin-scroll {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            border: 2px solid #1B4965;
-            border-radius: 1.25rem;
-            background: #fff;
-            box-shadow: 5px 5px 0 #FF6B00;
-            scroll-behavior: smooth;
-        }
-        .itin-table-h {
-            border-collapse: separate;
-            border-spacing: 0;
-            min-width: max-content;
-        }
-        .itin-table-h th,
-        .itin-table-h td {
-            border-bottom: 1px solid rgba(27, 73, 101, 0.12);
-            border-right: 1px solid rgba(27, 73, 101, 0.1);
-            padding: 0.9rem 0.85rem;
-            vertical-align: top;
+        /* 行程：手機直式表；平板兩欄、桌機四欄日程卡 */
+        .itin-grid { display: none; }
+        .itin-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            border: 0;
+            border-radius: 1.15rem;
+            overflow: hidden;
             text-align: center;
-            min-width: 12.4rem;
-            width: 12.4rem;
+            color: #1B4965;
         }
-        .itin-table-h th:last-child,
-        .itin-table-h td:last-child { border-right: 0; }
-        .itin-table-h tbody tr:last-child th,
-        .itin-table-h tbody tr:last-child td { border-bottom: 0; }
-        .itin-table-h thead th {
-            background: #1B4965;
-            color: #fff;
-            vertical-align: middle;
-            position: sticky;
-            top: 0;
+        .itin-card:nth-child(4n+1) { background: #C9EEEE; }
+        .itin-card:nth-child(4n+2) { background: #FFE0C2; }
+        .itin-card:nth-child(4n+3) { background: #D4E9FB; }
+        .itin-card:nth-child(4n+4) { background: #D9F2D2; }
+        .itin-card-head {
+            background: transparent;
+            color: #1B4965;
+            text-align: center;
+            padding: 0.75rem 0.55rem 0.45rem;
         }
-        .itin-table-h thead th .itin-day,
-        .itin-table-h thead th .itin-date { color: #fff; }
-        .itin-table-h thead th:nth-child(even) { background: #163E56; }
-        .itin-table-h .itin-sticky-label {
-            position: sticky;
-            left: 0;
-            z-index: 2;
-            min-width: 7.4rem;
-            width: 7.4rem;
-            background: #1B4965;
-            color: #fff;
+        .itin-card-head .itin-day,
+        .itin-card-head .itin-date { color: #1B4965; text-align: center; }
+        .itin-card-head .itin-day { font-size: 1.05rem; }
+        .itin-card-head .itin-date { font-size: 0.86rem; }
+        .itin-slot {
+            margin: 0 0.55rem 0.55rem;
+            padding: 0.55rem 0.5rem 0.6rem;
+            border-radius: 0.8rem;
+            flex: 1;
+            text-align: center;
+        }
+        .itin-slot-am { background: rgba(255, 255, 255, 0.62); }
+        .itin-slot-pm { background: rgba(27, 73, 101, 0.12); }
+        .itin-slot-label {
+            display: block;
+            margin-bottom: 0.3rem;
+            color: #1B4965;
+            font-size: 0.75rem;
             font-weight: 800;
-            vertical-align: middle;
-            box-shadow: 3px 0 0 rgba(27, 73, 101, 0.12);
+            text-align: center;
         }
-        .itin-table-h tbody tr:nth-child(1) td { background: #FFF9F3; }
-        .itin-table-h tbody tr:nth-child(2) td { background: #F3FAFA; }
-        .itin-table-h tbody tr:nth-child(1) td:nth-child(even) { background: #FFF3E8; }
-        .itin-table-h tbody tr:nth-child(2) td:nth-child(even) { background: #E7F5F5; }
-        .itin-table-h ul { list-style: none; margin: 0; padding: 0; }
-        .itin-table-h li {
-            font-size: 0.95rem;
+        .itin-card ul { list-style: none; margin: 0; padding: 0; }
+        .itin-card li {
+            font-size: 0.9rem;
             font-weight: 700;
             color: #1B4965;
-            line-height: 1.5;
+            line-height: 1.45;
+            text-align: center;
         }
-        .itin-scroll-bar {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 0.5rem;
-            margin-bottom: 0.55rem;
+        .itin-card .itin-empty { display: block; text-align: center; }
+        .itin-sub { margin-top: 0.12rem; }
+        .itin-card .itin-sub li,
+        .itin-table .itin-sub li {
+            font-weight: 300;
+            font-size: 0.85em;
+            line-height: 1.4;
         }
-        .itin-scroll-hint {
-            margin-right: auto;
-            font-size: 0.92rem;
-            font-weight: 800;
-            color: #1B4965;
+        @media (min-width: 640px) {
+            .itin-table-wrap { display: none; }
+            .itin-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.85rem;
+            }
         }
-        .itin-scroll-btn {
-            width: 2.5rem;
-            height: 2.5rem;
-            border: 2px solid #1B4965;
-            border-radius: 999px;
-            background: #fff;
-            color: #1B4965;
-            font-size: 1.4rem;
-            line-height: 1;
-            cursor: pointer;
-            box-shadow: 2px 2px 0 #FF6B00;
-        }
-        .itin-scroll-btn:disabled { opacity: 0.35; cursor: default; box-shadow: none; }
-        .itin-fade {
-            position: absolute;
-            top: 3.15rem;
-            bottom: 8px;
-            width: 2.4rem;
-            pointer-events: none;
-            z-index: 2;
-            opacity: 0;
-            transition: opacity 0.2s ease;
-        }
-        .itin-fade.is-on { opacity: 1; }
-        .itin-fade-left {
-            left: 7.4rem;
-            background: linear-gradient(to right, rgba(27, 73, 101, 0.18), rgba(255,255,255,0));
-        }
-        .itin-fade-right {
-            right: 2px;
-            border-radius: 0 1.1rem 1.1rem 0;
-            background: linear-gradient(to left, rgba(27, 73, 101, 0.22), rgba(255,255,255,0));
+        @media (min-width: 1024px) {
+            .itin-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
         }
         .itin-table-wrap {
             overflow-x: auto;
@@ -755,6 +711,11 @@
         .itin-empty {
             color: rgba(27, 73, 101, 0.5);
             font-weight: 700;
+        }
+        .itin-table .itin-sub li {
+            font-weight: 300;
+            font-size: 0.85em;
+            line-height: 1.4;
         }
         @media (max-width: 639px) {
             .itin-table th,
@@ -1275,84 +1236,92 @@
                 <h2 class="text-2xl sm:text-3xl font-black text-delftBlue mt-1">行程</h2>
                 <p class="text-base sm:text-lg font-bold text-delftBlue/80 mt-2">2027/7/9（五）– 7/25（日）</p>
             </div>
-            <div class="itin-desk">
-                <div class="itin-scroll-shell">
-                    <div class="itin-scroll-bar">
-                        <span class="itin-scroll-hint">左右滑動，查看 Day 1 到 Day 17</span>
-                        <button type="button" class="itin-scroll-btn prev" id="itin-scroll-prev" aria-label="向左捲動行程">‹</button>
-                        <button type="button" class="itin-scroll-btn next" id="itin-scroll-next" aria-label="向右捲動行程">›</button>
-                    </div>
-                    <div class="itin-scroll" id="itin-scroll">
-                        <table class="itin-table-h">
-                            <thead>
-                                <tr>
-                                    <th class="itin-sticky-label" scope="col"></th>
-                            <th scope="col"><span class="itin-day">Day 1</span><span class="itin-date">7/9（五）</span></th>
-                            <th scope="col"><span class="itin-day">Day 2</span><span class="itin-date">7/10（六）</span></th>
-                            <th scope="col"><span class="itin-day">Day 3</span><span class="itin-date">7/11（日）</span></th>
-                            <th scope="col"><span class="itin-day">Day 4</span><span class="itin-date">7/12（一）</span></th>
-                            <th scope="col"><span class="itin-day">Day 5</span><span class="itin-date">7/13（二）</span></th>
-                            <th scope="col"><span class="itin-day">Day 6</span><span class="itin-date">7/14（三）</span></th>
-                            <th scope="col"><span class="itin-day">Day 7</span><span class="itin-date">7/15（四）</span></th>
-                            <th scope="col"><span class="itin-day">Day 8</span><span class="itin-date">7/16（五）</span></th>
-                            <th scope="col"><span class="itin-day">Day 9</span><span class="itin-date">7/17（六）</span></th>
-                            <th scope="col"><span class="itin-day">Day 10</span><span class="itin-date">7/18（日）</span></th>
-                            <th scope="col"><span class="itin-day">Day 11</span><span class="itin-date">7/19（一）</span></th>
-                            <th scope="col"><span class="itin-day">Day 12</span><span class="itin-date">7/20（二）</span></th>
-                            <th scope="col"><span class="itin-day">Day 13</span><span class="itin-date">7/21（三）</span></th>
-                            <th scope="col"><span class="itin-day">Day 14</span><span class="itin-date">7/22（四）</span></th>
-                            <th scope="col"><span class="itin-day">Day 15</span><span class="itin-date">7/23（五）</span></th>
-                            <th scope="col"><span class="itin-day">Day 16</span><span class="itin-date">7/24（六）</span></th>
-                            <th scope="col"><span class="itin-day">Day 17</span><span class="itin-date">7/25（日）</span></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <th class="itin-sticky-label" scope="row">上午</th>
-                            <td><span class="itin-empty">—</span></td>
-                            <td><ul><li>抵達荷蘭</li><li>桑斯安斯風車村</li><li>風車村船遊</li><li>木鞋博物館</li></ul></td>
-                            <td><ul><li>馬術基本知識</li></ul></td>
-                            <td><ul><li>荷蘭歷史與生活</li></ul></td>
-                            <td><ul><li>恩克赫伊森</li></ul></td>
-                            <td><ul><li>創新與永續</li><li>風力發電 DIY</li></ul></td>
-                            <td><ul><li>國際實作交流</li></ul></td>
-                            <td><ul><li>騎乘迷你馬</li></ul></td>
-                            <td><ul><li>藝術與設計</li><li>跳跳球平衡訓練</li></ul></td>
-                            <td><ul><li>斯希蒙尼克島</li><li>渡輪體驗</li></ul></td>
-                            <td><ul><li>騎乘迷你馬</li></ul></td>
-                            <td><ul><li>遊歷首都</li><li>梵谷博物館</li></ul></td>
-                            <td><ul><li>彈跳床健身</li></ul></td>
-                            <td><ul><li>邁爾造船廠</li></ul></td>
-                            <td><ul><li>空中巴士工廠</li></ul></td>
-                            <td><ul><li>啟程台北</li></ul></td>
-                            <td><ul><li>抵達桃園機場</li></ul></td>
-                                </tr>
-                                <tr>
-                                    <th class="itin-sticky-label" scope="row">下午與晚間</th>
-                            <td><ul><li>桃園機場集合</li><li>啟程歐洲</li></ul></td>
-                            <td><ul><li>營地導覽</li><li>團隊建立</li><li>迎新餐會</li></ul></td>
-                            <td><ul><li>初階馬匹照護課程</li><li>馬廄日常、清潔與保養</li><li>安全破冰與情緒解讀</li><li>交誼時間</li></ul></td>
-                            <td><ul><li>進階馬匹照護課程</li><li>牽繩打結、餵食實作</li><li>散步與基礎指令</li><li>定向挑戰任務</li><li>廚藝大挑戰</li></ul></td>
-                            <td><ul><li>港口觀船與攝影</li><li>南海博物館</li><li>歐式晚餐／餐桌禮儀</li></ul></td>
-                            <td><ul><li>高空繩索攀爬</li><li>赤腳步道</li><li>馬術鑑測</li><li>卡門騎術學校餐會</li></ul></td>
-                            <td><ul><li>格羅寧根博物館</li><li>格羅寧根論壇</li><li>走訪大學城</li><li>專題研討</li></ul></td>
-                            <td><ul><li>青少年馬術活動</li><li>專題研討</li></ul></td>
-                            <td><ul><li>梵谷風格創作</li><li>騎乘迷你馬</li><li>乳牛牧場</li><li>BBQ 派對</li></ul></td>
-                            <td><ul><li>鐵馬環島趣</li><li>專題研討</li></ul></td>
-                            <td><ul><li>運動競賽</li><li>團隊合作與研習</li></ul></td>
-                            <td><ul><li>NEMO 科博館</li><li>運河遊船</li></ul></td>
-                            <td><ul><li>成果發表準備與展演</li><li>騎乘迷你馬</li><li>德國小知識</li></ul></td>
-                            <td><ul><li>賓士工廠</li><li>惜別晚宴</li></ul></td>
-                            <td><ul><li>回到荷蘭</li></ul></td>
-                            <td><ul><li>快樂返航</li></ul></td>
-                            <td><ul><li>溫暖的家</li></ul></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="itin-fade itin-fade-left" id="itin-fade-left" aria-hidden="true"></div>
-                    <div class="itin-fade itin-fade-right is-on" id="itin-fade-right" aria-hidden="true"></div>
-                </div>
+            <div class="itin-grid">
+                <article class="itin-card">
+                    <header class="itin-card-head"><span class="itin-day">Day 1</span><span class="itin-date">7/9（五）</span></header>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><span class="itin-empty">—</span></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul><li>桃園機場集合</li><li>啟程歐洲</li></ul></div>
+                </article>
+                <article class="itin-card">
+                    <header class="itin-card-head"><span class="itin-day">Day 2</span><span class="itin-date">7/10（六）</span></header>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul><li>抵達荷蘭</li><li>桑斯安斯風車村</li><li>風車村船遊</li><li>木鞋博物館</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul><li>營地導覽</li><li>團隊建立</li><li>迎新餐會</li></ul></div>
+                </article>
+                <article class="itin-card">
+                    <header class="itin-card-head"><span class="itin-day">Day 3</span><span class="itin-date">7/11（日）</span></header>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul><li>馬術基本知識</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul><li>初階馬匹照護課程<ul class="itin-sub"><li>馬廄日常、清潔與保養</li><li>安全破冰與情緒解讀</li></ul></li><li>交誼時間</li></ul></div>
+                </article>
+                <article class="itin-card">
+                    <header class="itin-card-head"><span class="itin-day">Day 4</span><span class="itin-date">7/12（一）</span></header>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul><li>荷蘭歷史與生活</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul><li>進階馬匹照護課程<ul class="itin-sub"><li>牽繩打結、餵食實作</li><li>散步與基礎指令</li></ul></li><li>定向挑戰任務</li><li>廚藝大挑戰</li></ul></div>
+                </article>
+                <article class="itin-card">
+                    <header class="itin-card-head"><span class="itin-day">Day 5</span><span class="itin-date">7/13（二）</span></header>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul><li>恩克赫伊森</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul><li>港口觀船與攝影</li><li>南海博物館</li><li>歐式晚餐／餐桌禮儀</li></ul></div>
+                </article>
+                <article class="itin-card">
+                    <header class="itin-card-head"><span class="itin-day">Day 6</span><span class="itin-date">7/14（三）</span></header>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul><li>創新與永續</li><li>風力發電 DIY</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul><li>高空繩索攀爬</li><li>赤腳步道</li><li>馬術鑑測</li><li>卡門騎術學校餐會</li></ul></div>
+                </article>
+                <article class="itin-card">
+                    <header class="itin-card-head"><span class="itin-day">Day 7</span><span class="itin-date">7/15（四）</span></header>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul><li>國際實作交流</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul><li>格羅寧根博物館</li><li>格羅寧根論壇</li><li>走訪大學城</li><li>專題研討</li></ul></div>
+                </article>
+                <article class="itin-card">
+                    <header class="itin-card-head"><span class="itin-day">Day 8</span><span class="itin-date">7/16（五）</span></header>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul><li>騎乘迷你馬</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul><li>青少年馬術活動</li><li>專題研討</li></ul></div>
+                </article>
+                <article class="itin-card">
+                    <header class="itin-card-head"><span class="itin-day">Day 9</span><span class="itin-date">7/17（六）</span></header>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul><li>藝術與設計</li><li>跳跳球平衡訓練</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul><li>梵谷風格創作</li><li>騎乘迷你馬</li><li>乳牛牧場</li><li>BBQ 派對</li></ul></div>
+                </article>
+                <article class="itin-card">
+                    <header class="itin-card-head"><span class="itin-day">Day 10</span><span class="itin-date">7/18（日）</span></header>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul><li>斯希蒙尼克島</li><li>渡輪體驗</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul><li>鐵馬環島趣</li><li>專題研討</li></ul></div>
+                </article>
+                <article class="itin-card">
+                    <header class="itin-card-head"><span class="itin-day">Day 11</span><span class="itin-date">7/19（一）</span></header>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul><li>騎乘迷你馬</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul><li>運動競賽</li><li>團隊合作與研習</li></ul></div>
+                </article>
+                <article class="itin-card">
+                    <header class="itin-card-head"><span class="itin-day">Day 12</span><span class="itin-date">7/20（二）</span></header>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul><li>遊歷首都</li><li>梵谷博物館</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul><li>NEMO 科博館</li><li>運河遊船</li></ul></div>
+                </article>
+                <article class="itin-card">
+                    <header class="itin-card-head"><span class="itin-day">Day 13</span><span class="itin-date">7/21（三）</span></header>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul><li>彈跳床健身</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul><li>成果發表準備與展演</li><li>騎乘迷你馬</li><li>德國小知識</li></ul></div>
+                </article>
+                <article class="itin-card">
+                    <header class="itin-card-head"><span class="itin-day">Day 14</span><span class="itin-date">7/22（四）</span></header>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul><li>邁爾造船廠</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul><li>賓士工廠</li><li>惜別晚宴</li></ul></div>
+                </article>
+                <article class="itin-card">
+                    <header class="itin-card-head"><span class="itin-day">Day 15</span><span class="itin-date">7/23（五）</span></header>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul><li>空中巴士工廠</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul><li>回到荷蘭</li></ul></div>
+                </article>
+                <article class="itin-card">
+                    <header class="itin-card-head"><span class="itin-day">Day 16</span><span class="itin-date">7/24（六）</span></header>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul><li>啟程台北</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul><li>快樂返航</li></ul></div>
+                </article>
+                <article class="itin-card">
+                    <header class="itin-card-head"><span class="itin-day">Day 17</span><span class="itin-date">7/25（日）</span></header>
+                    <div class="itin-slot itin-slot-am"><div class="itin-slot-label">上午</div><ul><li>抵達桃園機場</li></ul></div>
+                    <div class="itin-slot itin-slot-pm"><div class="itin-slot-label">下午與晚間</div><ul><li>溫暖的家</li></ul></div>
+                </article>
             </div>
             <div class="itin-table-wrap">
                 <table class="itin-table">
@@ -1377,12 +1346,12 @@
                         <tr>
                             <td class="itin-date-cell"><span class="itin-day">Day 3</span><span class="itin-date">7/11（日）</span></td>
                             <td><ul><li>馬術基本知識</li></ul></td>
-                            <td><ul><li>初階馬匹照護課程</li><li>馬廄日常、清潔與保養</li><li>安全破冰與情緒解讀</li><li>交誼時間</li></ul></td>
+                            <td><ul><li>初階馬匹照護課程<ul class="itin-sub"><li>馬廄日常、清潔與保養</li><li>安全破冰與情緒解讀</li></ul></li><li>交誼時間</li></ul></td>
                         </tr>
                         <tr>
                             <td class="itin-date-cell"><span class="itin-day">Day 4</span><span class="itin-date">7/12（一）</span></td>
                             <td><ul><li>荷蘭歷史與生活</li></ul></td>
-                            <td><ul><li>進階馬匹照護課程</li><li>牽繩打結、餵食實作</li><li>散步與基礎指令</li><li>定向挑戰任務</li><li>廚藝大挑戰</li></ul></td>
+                            <td><ul><li>進階馬匹照護課程<ul class="itin-sub"><li>牽繩打結、餵食實作</li><li>散步與基礎指令</li></ul></li><li>定向挑戰任務</li><li>廚藝大挑戰</li></ul></td>
                         </tr>
                         <tr>
                             <td class="itin-date-cell"><span class="itin-day">Day 5</span><span class="itin-date">7/13（二）</span></td>
@@ -2053,38 +2022,6 @@
             setTimeout(done, 4000);
         })();
 
-
-        // ===== 行程：桌機橫向捲動提示 =====
-        (function () {
-            const scroller = document.getElementById('itin-scroll');
-            const prev = document.getElementById('itin-scroll-prev');
-            const next = document.getElementById('itin-scroll-next');
-            const fadeL = document.getElementById('itin-fade-left');
-            const fadeR = document.getElementById('itin-fade-right');
-            if (!scroller || !prev || !next) return;
-            function update() {
-                const max = scroller.scrollWidth - scroller.clientWidth;
-                const x = scroller.scrollLeft;
-                prev.disabled = x <= 2;
-                next.disabled = x >= max - 2;
-                fadeL.classList.toggle('is-on', x > 2);
-                fadeR.classList.toggle('is-on', x < max - 2);
-            }
-            function step(dir) {
-                scroller.scrollBy({ left: dir * Math.max(220, scroller.clientWidth * 0.7), behavior: 'smooth' });
-            }
-            prev.addEventListener('click', () => step(-1));
-            next.addEventListener('click', () => step(1));
-            scroller.addEventListener('scroll', update, { passive: true });
-            window.addEventListener('resize', update);
-            if (typeof ResizeObserver === 'function') {
-                new ResizeObserver(update).observe(scroller);
-            }
-            document.querySelectorAll('[data-panel-btn="itinerary"], [data-next-panel="itinerary"]').forEach((btn) => {
-                btn.addEventListener('click', () => requestAnimationFrame(update));
-            });
-            update();
-        })();
 
         // ===== 1. 單元切換：上方細長列、手機選單、內文單元按鈕、下一單元按鈕都共用 =====
         const panelButtons = document.querySelectorAll('[data-panel-btn]');
